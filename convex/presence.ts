@@ -92,7 +92,7 @@ export const updateLocation = mutation({
         if (existingPresence) {
             // Sanity check: reject impossible speed (teleporting)
             const timeDelta = (now - existingPresence.updatedAt) / 1000; // seconds
-            if (timeDelta > 0 && existingPresence.latitude !== 0) {
+            if (timeDelta > 0 && existingPresence.latitude !== undefined && existingPresence.longitude !== undefined && existingPresence.latitude !== 0) {
                 const distance = haversineDistance(
                     existingPresence.latitude,
                     existingPresence.longitude,

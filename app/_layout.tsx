@@ -3,6 +3,9 @@ import { StatusBar } from "expo-status-bar";
 import { ConvexProvider, ConvexReactClient } from "convex/react";
 import { View, StyleSheet, Platform } from "react-native";
 
+import "react-native-get-random-values";
+import "react-native-url-polyfill/auto";
+
 /**
  * Root Layout
  * 
