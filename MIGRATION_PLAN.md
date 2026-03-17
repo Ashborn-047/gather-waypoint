@@ -6,14 +6,18 @@ This document outlines the migration of Gather's backend from Convex to Spacetim
 
 Gather is a mobile-first, session-based application requiring high-frequency GPS updates (every 1-3 seconds per user) to coordinate small groups toward a shared destination.
 
-**The Convex Problem:**
-Convex is an excellent general-purpose backend-as-a-service, but its pricing and architecture are optimized for typical web and mobile CRUD applications. High-frequency mutations (like GPS location updates every second for multiple users in a session) quickly become prohibitively expensive and inefficient at scale in Convex. Every location update is a distinct mutation, incurring write costs and triggering full re-evaluations of queries for all connected clients.
+While Gather presents itself as a utility application, its underlying technical requirements mirror those of a real-time multiplayer game. Users are essentially "players" moving around a shared map (the game world), their GPS coordinates are "player transforms" (position and rotation), and the navigation destination is a shared "objective."
 
-**The SpacetimeDB Advantage:**
-SpacetimeDB's architecture—database-as-a-backend, synchronous local reads, and high-tick-rate WebSocket syncing—is purpose-built for multiplayer-game-like coordination apps.
-*   **Performance:** SpacetimeDB holds the entire database in memory (with transaction logging to disk), allowing for sub-millisecond read and write latencies. It's designed to handle game-loop speeds (60+ updates per second).
-*   **Cost-Efficiency:** Because it's designed for high-frequency updates, you aren't penalized per mutation in the same way as traditional serverless databases.
-*   **Synchronous Local Reads:** The client SDK maintains a local replica of the database, kept in sync via WebSockets. React hooks (`useQuery` equivalent) read synchronously from local memory, resulting in instant UI updates without network round-trips for reads.
+**The Convex Problem (Traditional Web Architecture):**
+Convex is an excellent general-purpose backend-as-a-service, but its pricing and architecture are optimized for typical web and mobile CRUD applications. High-frequency mutations (like GPS location updates every second for multiple users in a session) quickly become prohibitively expensive and inefficient at scale. In Convex, every location update is a distinct HTTP-based RPC mutation, incurring write costs, triggering full re-evaluations of reactive queries, and causing network overhead for all connected clients. This "request-response" paradigm breaks down when forced to act as a 1Hz game loop.
+
+**The SpacetimeDB Advantage (Gamified Multiplayer Architecture):**
+SpacetimeDB's architecture—database-as-a-backend, synchronous local reads, and high-tick-rate WebSocket syncing—is explicitly purpose-built for multiplayer games and high-frequency state synchronization.
+
+*   **The Game Loop Paradigm:** SpacetimeDB operates natively at game-loop speeds (capable of 60+ server ticks per second). It holds the entire database in memory (with transaction logging to disk) allowing reducers to execute with sub-millisecond read/write latencies. It treats GPS updates not as expensive database writes, but as continuous ephemeral state streams.
+*   **Cost-Efficiency:** Because it is engineered to expect thousands of state changes per second, you aren't penalized per mutation in the same way as traditional serverless databases. The architecture assumes high-frequency updates are the default.
+*   **Synchronous Local Reads (Zero Latency UI):** In a traditional architecture, polling or subscribing to presence data incurs network jitter. SpacetimeDB’s client SDK maintains a local in-memory replica of the relevant database tables, kept continuously in sync via a single persistent WebSocket connection. React hooks read synchronously from this local memory. This means rendering the map with other users' markers happens with zero network latency, resulting in a buttery-smooth UI that feels instantly responsive, exactly like rendering entities in a game engine.
+*   **Deterministic Reducers:** State transitions (like joining a session, updating location, or setting a waypoint) are handled by SpacetimeDB reducers. These are pure functions executing directly inside the database memory space, ensuring authoritative and conflict-free state resolution among all clients perfectly in sync.
 
 ## Proposed SpacetimeDB Schema (Rust)
 
