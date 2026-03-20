@@ -18,11 +18,12 @@ import { v } from "convex/values";
 export const setWaypoint = mutation({
     args: {
         sessionId: v.id("sessions"),
+        deviceId: v.string(), // Security: Required for authorization
         latitude: v.number(),
         longitude: v.number(),
         name: v.optional(v.string()),
     },
-    handler: async (ctx, { sessionId, latitude, longitude, name }) => {
+    handler: async (ctx, { sessionId, deviceId, latitude, longitude, name }) => {
         const session = await ctx.db.get(sessionId);
         if (!session) {
             throw new Error("Session not found");
@@ -30,6 +31,18 @@ export const setWaypoint = mutation({
 
         if (session.status !== "active") {
             throw new Error("Session not active");
+        }
+
+        // Security: Verify the caller is an active participant in this session
+        const participant = await ctx.db
+            .query("participants")
+            .withIndex("by_device_session", (q) =>
+                q.eq("deviceId", deviceId).eq("sessionId", sessionId)
+            )
+            .first();
+
+        if (!participant) {
+            throw new Error("Not authorized: must be a participant in this session");
         }
 
         // Update destination
@@ -63,11 +76,24 @@ export const setWaypoint = mutation({
 export const clearWaypoint = mutation({
     args: {
         sessionId: v.id("sessions"),
+        deviceId: v.string(), // Security: Required for authorization
     },
-    handler: async (ctx, { sessionId }) => {
+    handler: async (ctx, { sessionId, deviceId }) => {
         const session = await ctx.db.get(sessionId);
         if (!session) {
             throw new Error("Session not found");
+        }
+
+        // Security: Verify the caller is an active participant in this session
+        const participant = await ctx.db
+            .query("participants")
+            .withIndex("by_device_session", (q) =>
+                q.eq("deviceId", deviceId).eq("sessionId", sessionId)
+            )
+            .first();
+
+        if (!participant) {
+            throw new Error("Not authorized: must be a participant in this session");
         }
 
         await ctx.db.patch(sessionId, {
