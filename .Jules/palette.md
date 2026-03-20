@@ -1,0 +1,3 @@
+## 2024-03-20 - Icon-Only Button Accessibility in React Native/Expo
+**Learning:** React Native requires `accessibilityRole`, `accessibilityLabel`, and `accessibilityHint` on interactive container elements (like `TouchableOpacity`), and `importantForAccessibility="no"` (or `"no-hide-descendants"`) on nested text/icons to prevent screen readers from reading the icon content/glyph redundantly and to clearly identify the control.
+**Action:** When adding icon-only buttons in Expo/React Native projects, ensure the parent touchable element has the full set of accessibility props and the child element hides itself from the accessibility tree.

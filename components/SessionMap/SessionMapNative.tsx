@@ -326,8 +326,14 @@ export default function SessionMap({
 
             {/* Recenter Button (visible when in FREE_PAN mode) */}
             {cameraMode === "FREE_PAN" && (
-                <TouchableOpacity style={styles.recenterButton} onPress={handleRecenter}>
-                    <Text style={styles.recenterIcon}>◎</Text>
+                <TouchableOpacity
+                    style={styles.recenterButton}
+                    onPress={handleRecenter}
+                    accessibilityRole="button"
+                    accessibilityLabel="Recenter map"
+                    accessibilityHint="Recenters the map to your current location"
+                >
+                    <Text style={styles.recenterIcon} importantForAccessibility="no">◎</Text>
                 </TouchableOpacity>
             )}
 
