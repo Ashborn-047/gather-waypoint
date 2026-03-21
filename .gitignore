@@ -39,5 +39,4 @@ yarn-error.*
 # generated native folders
 /ios
 /android
-spacetime/target/
-server/target/
+spacetimedb/server/target/
