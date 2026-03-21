@@ -142,6 +142,7 @@ export default function DestinationPicker({
                             style={styles.closeButton}
                             accessibilityRole="button"
                             accessibilityLabel="Close meeting point picker"
+                            accessibilityHint="Closes the meeting point picker"
                         >
                             <Text style={styles.closeText} importantForAccessibility="no">✕</Text>
                         </TouchableOpacity>

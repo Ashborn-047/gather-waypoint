@@ -341,7 +341,7 @@ export default function SessionMap({
                     accessibilityLabel="Recenter map"
                     accessibilityHint="Recenters the map to your current location"
                 >
-                    <Text style={styles.recenterIcon} importantForAccessibility="no">◎</Text>
+                    <Text style={styles.recenterIcon} aria-hidden={true}>◎</Text>
                 </TouchableOpacity>
             )}
 
