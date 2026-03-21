@@ -71,6 +71,7 @@ export default function SessionScreen() {
     const leaveSession = useMutation(api.sessions.leaveSession);
     const reportDelay = useMutation(api.presence.reportDelay);
     const setWaypoint = useMutation(api.destination.setWaypoint);
+    const clearWaypoint = useMutation(api.destination.clearWaypoint);
 
     // Find current participant ID for route recomputation
     const currentParticipant = participants?.find(p => p.id === deviceId) || participants?.[0];
@@ -189,9 +190,11 @@ export default function SessionScreen() {
     // Set destination
     const handleSetDestination = useCallback(
         async (destination: { latitude: number; longitude: number; name: string }) => {
+            if (!deviceId) return;
             try {
                 await setWaypoint({
                     sessionId,
+                    deviceId, // Security requirement to prevent IDOR
                     latitude: destination.latitude,
                     longitude: destination.longitude,
                     name: destination.name,
@@ -201,7 +204,23 @@ export default function SessionScreen() {
                 Alert.alert("Error", "Failed to set destination. Please try again.");
             }
         },
-        [sessionId, setWaypoint]
+        [sessionId, deviceId, setWaypoint]
+    );
+
+    const handleClearDestination = useCallback(
+        async () => {
+            if (!deviceId) return;
+            try {
+                await clearWaypoint({
+                    sessionId,
+                    deviceId, // Security requirement to prevent IDOR
+                });
+            } catch (error) {
+                console.error("Failed to clear destination:", error);
+                Alert.alert("Error", "Failed to clear destination. Please try again.");
+            }
+        },
+        [sessionId, deviceId, clearWaypoint]
     );
 
     // Handle map tap to set destination
