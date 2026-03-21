@@ -1,0 +1,10 @@
+S:\target\wasm32-unknown-unknown\release\deps\spacetimedb_query_builder-a72f541a28ab37ed.d: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\expr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\join.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\table.rs
+
+S:\target\wasm32-unknown-unknown\release\deps\libspacetimedb_query_builder-a72f541a28ab37ed.rlib: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\expr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\join.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\table.rs
+
+S:\target\wasm32-unknown-unknown\release\deps\libspacetimedb_query_builder-a72f541a28ab37ed.rmeta: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\expr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\join.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\table.rs
+
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\lib.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\expr.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\join.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-query-builder-1.12.0\src\table.rs:

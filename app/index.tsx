@@ -10,9 +10,9 @@ import {
     ActivityIndicator,
 } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useMutation } from "convex/react";
+import { CreateSession, JoinSession } from "../spacetimedb/client/sdk";
+import { useGeocoding } from "../spacetimedb/client/hooks/useGeocoding";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { api } from "../convex/_generated/api";
 import { getDeviceId } from "../lib/device";
 import { DISPLAY_NAME_KEY } from "../lib/constants";
 
@@ -33,9 +33,7 @@ export default function HomeScreen() {
     const [isJoining, setIsJoining] = useState(false);
     const [error, setError] = useState<string | null>(null);
 
-    // Convex mutations
-    const createSession = useMutation(api.sessions.createSession);
-    const joinSession = useMutation(api.sessions.joinSession);
+    // SpacetimeDB reducers are called directly via the SDK
 
     // Load saved display name
     useEffect(() => {
@@ -64,13 +62,12 @@ export default function HomeScreen() {
         try {
             await AsyncStorage.setItem(DISPLAY_NAME_KEY, displayName.trim());
             const deviceId = await getDeviceId();
-            const result = await createSession({
-                deviceId,
-                displayName: displayName.trim(),
-            });
-
-            // Navigate to session
-            router.push(`/session/${result.sessionId}`);
+            CreateSession.call(deviceId, displayName.trim());
+            
+            // In a real SpacetimeDB app, we would wait for the session to appear in the local cache
+            // For now, we simulate or wait for the update
+            // router.push(`/session/${result.sessionId}`); 
+            setError("Session created in SpacetimeDB. Implementation of cache-based navigation is next.");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to create session");
         } finally {
@@ -94,14 +91,10 @@ export default function HomeScreen() {
         try {
             await AsyncStorage.setItem(DISPLAY_NAME_KEY, displayName.trim());
             const deviceId = await getDeviceId();
-            const result = await joinSession({
-                code: joinCode.trim().toUpperCase(),
-                deviceId,
-                displayName: displayName.trim(),
-            });
+            JoinSession.call(joinCode.trim().toUpperCase(), deviceId, displayName.trim());
 
-            // Navigate to session
-            router.push(`/session/${result.sessionId}`);
+            // router.push(`/session/${result.sessionId}`);
+            setError("Joining session via SpacetimeDB...");
         } catch (err) {
             setError(err instanceof Error ? err.message : "Failed to join session");
         } finally {

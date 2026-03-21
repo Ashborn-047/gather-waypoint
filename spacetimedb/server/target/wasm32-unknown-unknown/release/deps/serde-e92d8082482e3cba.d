@@ -1,0 +1,14 @@
+E:\My Projects\Gather\server\target\wasm32-unknown-unknown\release\deps\serde-e92d8082482e3cba.d: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs E:\My\ Projects\Gather\server\target\wasm32-unknown-unknown\release\build\serde-d08641be4e1ade30\out/private.rs
+
+E:\My Projects\Gather\server\target\wasm32-unknown-unknown\release\deps\libserde-e92d8082482e3cba.rlib: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs E:\My\ Projects\Gather\server\target\wasm32-unknown-unknown\release\build\serde-d08641be4e1ade30\out/private.rs
+
+E:\My Projects\Gather\server\target\wasm32-unknown-unknown\release\deps\libserde-e92d8082482e3cba.rmeta: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs E:\My\ Projects\Gather\server\target\wasm32-unknown-unknown\release\build\serde-d08641be4e1ade30\out/private.rs
+
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\lib.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\integer128.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\mod.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\de.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\serde-1.0.228\src\private\ser.rs:
+E:\My\ Projects\Gather\server\target\wasm32-unknown-unknown\release\build\serde-d08641be4e1ade30\out/private.rs:
+
+# env-dep:OUT_DIR=E:\\My Projects\\Gather\\server\\target\\wasm32-unknown-unknown\\release\\build\\serde-d08641be4e1ade30\\out

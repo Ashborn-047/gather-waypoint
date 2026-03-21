@@ -1,0 +1,9 @@
+S:\target\debug\deps\spacetimedb_primitives-ca915b663f0c7578.d: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\attr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\col_list.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\errno.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\ids.rs
+
+S:\target\debug\deps\libspacetimedb_primitives-ca915b663f0c7578.rmeta: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\attr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\col_list.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\errno.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\ids.rs
+
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\lib.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\attr.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\col_list.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\errno.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-2.0.5\src\ids.rs:

@@ -1,9 +1,9 @@
 import { useEffect, useState } from "react";
 import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
-import { useMutation } from "convex/react";
+import { JoinSession } from "../../spacetimedb/client/sdk";
+import { useGeocoding } from "../../spacetimedb/client/hooks/useGeocoding";
 import AsyncStorage from "@react-native-async-storage/async-storage";
-import { api } from "../../convex/_generated/api";
 import { getDeviceId } from "../../lib/device";
 import { DISPLAY_NAME_KEY } from "../../lib/constants";
 
@@ -21,7 +21,7 @@ export default function JoinScreen() {
     const [error, setError] = useState<string | null>(null);
     const [isJoining, setIsJoining] = useState(true);
 
-    const joinSession = useMutation(api.sessions.joinSession);
+    // SpacetimeDB join call
 
     useEffect(() => {
         async function attemptJoin() {
@@ -48,14 +48,10 @@ export default function JoinScreen() {
                 const deviceId = await getDeviceId();
 
                 // Use the saved name for quick join
-                const result = await joinSession({
-                    code: code.toUpperCase(),
-                    deviceId,
-                    displayName: savedName,
-                });
-
-                // Navigate to session
-                router.replace(`/session/${result.sessionId}`);
+                JoinSession.call(code.toUpperCase(), deviceId, savedName);
+                
+                // router.replace(`/session/${result.sessionId}`);
+                setError("Quick join triggered via SpacetimeDB...");
             } catch (err) {
                 setError(err instanceof Error ? err.message : "Failed to join session");
                 setIsJoining(false);
@@ -63,7 +59,7 @@ export default function JoinScreen() {
         }
 
         attemptJoin();
-    }, [code, joinSession, router]);
+    }, [code, router]);
 
     if (error) {
         return (

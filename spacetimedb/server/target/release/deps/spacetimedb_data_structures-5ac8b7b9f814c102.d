@@ -1,0 +1,10 @@
+E:\My Projects\Gather\server\target\release\deps\spacetimedb_data_structures-5ac8b7b9f814c102.d: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\map.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\nstr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\slim_slice.rs
+
+E:\My Projects\Gather\server\target\release\deps\libspacetimedb_data_structures-5ac8b7b9f814c102.rlib: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\map.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\nstr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\slim_slice.rs
+
+E:\My Projects\Gather\server\target\release\deps\libspacetimedb_data_structures-5ac8b7b9f814c102.rmeta: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\map.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\nstr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\slim_slice.rs
+
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\lib.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\map.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\nstr.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-data-structures-0.9.2\src\slim_slice.rs:

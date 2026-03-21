@@ -1,0 +1,10 @@
+E:\My Projects\Gather\server\target\wasm32-unknown-unknown\release\deps\spacetimedb_primitives-496c38a58e40e677.d: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\attr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\col_list.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\ids.rs
+
+E:\My Projects\Gather\server\target\wasm32-unknown-unknown\release\deps\libspacetimedb_primitives-496c38a58e40e677.rlib: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\attr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\col_list.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\ids.rs
+
+E:\My Projects\Gather\server\target\wasm32-unknown-unknown\release\deps\libspacetimedb_primitives-496c38a58e40e677.rmeta: C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\lib.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\attr.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\col_list.rs C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\ids.rs
+
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\lib.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\attr.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\col_list.rs:
+C:\Users\PUSHAN\.cargo\registry\src\index.crates.io-1949cf8c6b5b557f\spacetimedb-primitives-0.9.2\src\ids.rs:

@@ -1,0 +1,11 @@
+[package]
+name = "gather_backend"
+version = "0.1.0"
+edition = "2024"
+
+[lib]
+crate-type = ["cdylib"]
+
+[dependencies]
+spacetimedb = "2.0.2"
+# No more rand or getrandom needed for 2.x!

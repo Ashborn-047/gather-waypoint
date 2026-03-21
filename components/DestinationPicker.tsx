@@ -10,9 +10,7 @@ import {
     Alert,
     ScrollView,
 } from "react-native";
-import { useAction } from "convex/react";
-import { api } from "../convex/_generated/api";
-
+import { useGeocoding } from "../spacetimedb/client/hooks/useGeocoding";
 /**
  * Destination Picker Component
  * 
@@ -45,37 +43,16 @@ export default function DestinationPicker({
     currentLocation,
 }: DestinationPickerProps) {
     const [searchQuery, setSearchQuery] = useState("");
-    const [isSearching, setIsSearching] = useState(false);
-    const [results, setResults] = useState<SearchResult[]>([]);
     const [manualLat, setManualLat] = useState("");
     const [manualLng, setManualLng] = useState("");
 
-    // Convex geocoding action
-    const geocodeSearch = useAction(api.geocoding.geocodeSearch);
+    // SpacetimeDB client-side geocoding hook
+    const { search, results: geocodeResults, loading: isSearching } = useGeocoding();
 
     const handleSearch = useCallback(async () => {
         if (!searchQuery.trim() || searchQuery.trim().length < 2) return;
-
-        setIsSearching(true);
-        setResults([]);
-
-        try {
-            // Call Convex action (which proxies to Railway → Nominatim)
-            const searchResults = await geocodeSearch({
-                query: searchQuery,
-                limit: 5,
-                biasLat: currentLocation?.latitude,
-                biasLng: currentLocation?.longitude,
-            });
-
-            setResults((searchResults || []) as SearchResult[]);
-        } catch (error) {
-            console.error("Geocoding error:", error);
-            Alert.alert("Error", "Failed to search for location.");
-        } finally {
-            setIsSearching(false);
-        }
-    }, [searchQuery, currentLocation, geocodeSearch]);
+        search(searchQuery);
+    }, [searchQuery, search]);
 
     const handleManualInput = () => {
         const lat = parseFloat(manualLat);
@@ -124,7 +101,6 @@ export default function DestinationPicker({
 
     const handleClose = () => {
         setSearchQuery("");
-        setResults([]);
         setManualLat("");
         setManualLng("");
         onClose();
@@ -179,9 +155,9 @@ export default function DestinationPicker({
 
                             {/* Results or Quick Options */}
                             <View style={styles.resultsList}>
-                                {(results.length > 0 || searchQuery) && (
+                                {(geocodeResults.length > 0 || searchQuery) && (
                                     <Text style={styles.sectionTitle}>
-                                        {results.length > 0 ? "SEARCH RESULTS" : isSearching ? "SEARCHING..." : "NO RESULTS"}
+                                        {geocodeResults.length > 0 ? "SEARCH RESULTS" : isSearching ? "SEARCHING..." : "NO RESULTS"}
                                     </Text>
                                 )}
 
@@ -198,11 +174,11 @@ export default function DestinationPicker({
                                     </>
                                 )}
 
-                                {results.map((result, index) => (
+                                {geocodeResults.map((result: any, index: number) => (
                                     <TouchableOpacity
                                         key={`${result.lat}-${result.lng}-${index}`}
                                         style={styles.optionButton}
-                                        onPress={() => handleSelectResult(result)}
+                                        onPress={() => handleSelectResult(result as any)}
                                     >
                                         <View style={styles.resultInfo}>
                                             <Text style={styles.optionText}>{result.name}</Text>
