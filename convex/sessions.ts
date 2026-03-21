@@ -81,12 +81,10 @@ export const createSession = mutation({
             lastSeenAt: now,
         });
 
-        // Initialize empty presence for creator
+        // Initialize empty presence for creator (without 0,0 location)
         await ctx.db.insert("presence", {
             participantId,
             sessionId,
-            latitude: 0,
-            longitude: 0,
             updatedAt: now,
         });
 
@@ -162,12 +160,10 @@ export const joinSession = mutation({
             lastSeenAt: now,
         });
 
-        // Initialize empty presence
+        // Initialize empty presence (without 0,0 location)
         await ctx.db.insert("presence", {
             participantId,
             sessionId: session._id,
-            latitude: 0,
-            longitude: 0,
             updatedAt: now,
         });
 

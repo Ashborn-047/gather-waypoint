@@ -2,8 +2,10 @@ import { useEffect, useState } from "react";
 import { View, Text, StyleSheet, ActivityIndicator } from "react-native";
 import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation } from "convex/react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../../convex/_generated/api";
 import { getDeviceId } from "../../lib/device";
+import { DISPLAY_NAME_KEY } from "../../lib/constants";
 
 /**
  * Join Screen (Deep Link Handler)
@@ -30,13 +32,26 @@ export default function JoinScreen() {
             }
 
             try {
+                // Check if user has a saved name
+                const savedName = await AsyncStorage.getItem(DISPLAY_NAME_KEY);
+
+                if (!savedName) {
+                    // No saved name, redirect to home with the code prefilled
+                    // (You could also build a dedicated naming screen here)
+                    router.replace({
+                        pathname: "/",
+                        params: { joinCode: code.toUpperCase() }
+                    });
+                    return;
+                }
+
                 const deviceId = await getDeviceId();
 
-                // Use a default name for quick join (can be changed later)
+                // Use the saved name for quick join
                 const result = await joinSession({
                     code: code.toUpperCase(),
                     deviceId,
-                    displayName: "Guest", // TODO: Prompt for name or use stored name
+                    displayName: savedName,
                 });
 
                 // Navigate to session

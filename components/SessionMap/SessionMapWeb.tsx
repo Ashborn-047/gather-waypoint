@@ -75,7 +75,8 @@ export default function SessionMap({
 
     // Valid user location (not Null Island)
     const isUserLocationValid = useMemo(() =>
-        userLocation &&
+        userLocation !== null &&
+        userLocation !== undefined &&
         !isNaN(userLocation.latitude) &&
         !isNaN(userLocation.longitude) &&
         !(userLocation.latitude === 0 && userLocation.longitude === 0),

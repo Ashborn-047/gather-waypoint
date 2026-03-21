@@ -1,14 +1,17 @@
 import React, { useEffect, useMemo, useRef, useState, useCallback } from "react";
 import { StyleSheet, View, Text, TouchableOpacity } from "react-native";
-import MapLibreGL from "@maplibre/maplibre-react-native";
+import MapboxGL from "@rnmapbox/maps";
 
-// Initialize MapLibre
-MapLibreGL.setAccessToken(null);
+// Initialize Mapbox
+// We are bypassing Mapbox paid tiles by using `styleURL` directly.
+// In a real production app, you can pass a token via process.env.EXPO_PUBLIC_MAPBOX_TOKEN
+// Here we supply a dummy/null token to satisfy the MapboxGL initialization without billing.
+MapboxGL.setAccessToken(null);
 
 /**
- * Session Map Component (MapLibre Native Implementation)
+ * Session Map Component (Mapbox Native Implementation)
  * 
- * High-fidelity map rendering using MapLibre GL and OpenStreetMap tiles.
+ * High-fidelity map rendering using Mapbox GL and OpenStreetMap tiles.
  * Implements Uber-style camera behavior with explicit modes.
  * 
  * Camera Modes:
@@ -68,7 +71,7 @@ export default function SessionMap({
     onMapPress,
     onCameraModeChange,
 }: SessionMapProps) {
-    const cameraRef = useRef<MapLibreGL.Camera>(null);
+    const cameraRef = useRef<MapboxGL.Camera>(null);
     const [cameraMode, setCameraMode] = useState<CameraMode>("FOLLOW_SELF");
     const [isMapReady, setIsMapReady] = useState(false);
     const lastDestinationRef = useRef<string | null>(null);
@@ -223,7 +226,7 @@ export default function SessionMap({
 
     return (
         <View style={styles.container}>
-            <MapLibreGL.MapView
+            <MapboxGL.MapView
                 style={styles.map}
                 styleURL={MAP_STYLE}
                 logoEnabled={false}
@@ -232,7 +235,7 @@ export default function SessionMap({
                 onTouchStart={handleMapTouch}
                 onDidFinishLoadingMap={() => setIsMapReady(true)}
             >
-                <MapLibreGL.Camera
+                <MapboxGL.Camera
                     ref={cameraRef}
                     zoomLevel={14}
                     centerCoordinate={initialCenter as [number, number]}
@@ -246,12 +249,12 @@ export default function SessionMap({
                     try {
                         const geojson = JSON.parse(route.polyline);
                         return (
-                            <MapLibreGL.ShapeSource
+                            <MapboxGL.ShapeSource
                                 key={`route-${route.participantId}`}
                                 id={`route-${route.participantId}`}
                                 shape={geojson}
                             >
-                                <MapLibreGL.LineLayer
+                                <MapboxGL.LineLayer
                                     id={`line-${route.participantId}`}
                                     style={{
                                         lineColor: color,
@@ -261,7 +264,7 @@ export default function SessionMap({
                                         lineCap: "round",
                                     }}
                                 />
-                            </MapLibreGL.ShapeSource>
+                            </MapboxGL.ShapeSource>
                         );
                     } catch {
                         return null;
@@ -270,34 +273,33 @@ export default function SessionMap({
 
                 {/* Destination Marker (SymbolLayer) */}
                 {destinationFeature && (
-                    <MapLibreGL.ShapeSource
+                    <MapboxGL.ShapeSource
                         id="destination-source"
                         shape={destinationFeature}
                     >
-                        <MapLibreGL.SymbolLayer
+                        <MapboxGL.SymbolLayer
                             id="destination-symbol"
                             style={{
-                                iconImage: "📍",
-                                iconSize: 1.5,
-                                iconAnchor: "bottom",
-                                textField: ["get", "name"],
-                                textSize: 12,
+                                // For Mapbox GL, icons usually need to be loaded as images first
+                                // but text icons can work if the font supports it. We use a simple marker approach.
+                                textField: "📍\n" + (destinationFeature.features[0].properties.name || "Meeting Point"),
+                                textSize: 16,
                                 textColor: "#34D399",
                                 textHaloColor: "#000",
                                 textHaloWidth: 1,
-                                textOffset: [0, 0.5],
-                                textAnchor: "top",
+                                textOffset: [0, -1],
+                                textAnchor: "bottom",
                             }}
                         />
-                    </MapLibreGL.ShapeSource>
+                    </MapboxGL.ShapeSource>
                 )}
 
                 {/* Participant Markers (SymbolLayer) */}
-                <MapLibreGL.ShapeSource
+                <MapboxGL.ShapeSource
                     id="participants-source"
                     shape={participantFeatures}
                 >
-                    <MapLibreGL.CircleLayer
+                    <MapboxGL.CircleLayer
                         id="participants-circle"
                         style={{
                             circleRadius: 20,
@@ -309,7 +311,7 @@ export default function SessionMap({
                             circleStrokeColor: ["get", "color"],
                         }}
                     />
-                    <MapLibreGL.SymbolLayer
+                    <MapboxGL.SymbolLayer
                         id="participants-label"
                         style={{
                             textField: ["get", "initials"],
@@ -318,11 +320,11 @@ export default function SessionMap({
                                 ["get", "isCurrentUser"], "#000",
                                 "#fff"
                             ],
-                            textFont: ["Open Sans Bold"],
+                            textFont: ["Open Sans Bold", "Arial Unicode MS Bold"],
                         }}
                     />
-                </MapLibreGL.ShapeSource>
-            </MapLibreGL.MapView>
+                </MapboxGL.ShapeSource>
+            </MapboxGL.MapView>
 
             {/* Recenter Button (visible when in FREE_PAN mode) */}
             {cameraMode === "FREE_PAN" && (

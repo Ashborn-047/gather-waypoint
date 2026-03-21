@@ -77,7 +77,7 @@ export default function SessionScreen() {
     const currentParticipant = participants?.find(p => p.id === deviceId) || participants?.[0];
 
     // Route recomputation hook (auto-triggers on destination change, drift, stale)
-    const mapDestination = session?.destination ? {
+    const currentDestination = session?.destination ? {
         latitude: (session.destination as any).latitude ?? (session.destination as any).lat,
         longitude: (session.destination as any).longitude ?? (session.destination as any).lng ?? (session.destination as any).lon,
     } : null;
@@ -86,8 +86,8 @@ export default function SessionScreen() {
         sessionId,
         participantId: currentParticipant?.participantId as any,
         userLocation,
-        destination: mapDestination,
-        enabled: !!currentParticipant && !!mapDestination,
+        destination: currentDestination,
+        enabled: !!currentParticipant && !!currentDestination,
     });
 
     // Handle session not found or ended
@@ -223,6 +223,23 @@ export default function SessionScreen() {
         [sessionId, deviceId, clearWaypoint]
     );
 
+    // Clear destination
+    const handleClearDestination = useCallback(
+        async () => {
+            if (!deviceId) return;
+            try {
+                await clearWaypoint({
+                    sessionId,
+                    deviceId,
+                });
+            } catch (error) {
+                console.error("Failed to clear destination:", error);
+                Alert.alert("Error", "Failed to clear destination. Please try again.");
+            }
+        },
+        [sessionId, deviceId, clearWaypoint]
+    );
+
     // Handle map tap to set destination
     const handleMapPress = useCallback(
         (coordinate: { latitude: number; longitude: number }) => {
@@ -249,14 +266,16 @@ export default function SessionScreen() {
     const mapParticipants = (participants || []).map((p) => {
         // ULTRA-DEFENSIVE: Handle latitude/longitude, lat/lng, and lat/lon
         const loc = p.location;
-        const latitude = loc?.latitude ?? (loc as any)?.lat ?? 0;
-        const longitude = loc?.longitude ?? (loc as any)?.lng ?? (loc as any)?.lon ?? 0;
+        const latitude = loc?.latitude ?? (loc as any)?.lat;
+        const longitude = loc?.longitude ?? (loc as any)?.lng ?? (loc as any)?.lon;
+
+        const hasValidCoords = latitude !== undefined && longitude !== undefined;
 
         return {
             id: p.id,
             displayName: p.displayName,
             color: p.color,
-            location: loc ? { latitude, longitude } : undefined,
+            location: hasValidCoords ? { latitude, longitude } : undefined,
             delay: p.delay,
         };
     });
@@ -270,7 +289,7 @@ export default function SessionScreen() {
     } : null;
 
     // Loading state: Wait for session, participants, and VALID user location
-    const hasValidLocation = userLocation && userLocation.latitude !== 0 && userLocation.longitude !== 0;
+    const hasValidLocation = userLocation !== null && userLocation.latitude !== undefined && userLocation.longitude !== undefined;
 
     if (!session || !participants || !hasValidLocation) {
         return (
@@ -330,6 +349,16 @@ export default function SessionScreen() {
                         onPress={() => setShowDestinationPicker(true)}
                     >
                         <Text style={styles.setDestinationText}>📍 Set Meeting Point</Text>
+                    </TouchableOpacity>
+                )}
+
+                {/* Clear Destination Button */}
+                {session.destination && deviceId && (
+                    <TouchableOpacity
+                        style={styles.setDestinationButton}
+                        onPress={handleClearDestination}
+                    >
+                        <Text style={styles.setDestinationText}>🗑️ Clear Meeting Point</Text>
                     </TouchableOpacity>
                 )}
 

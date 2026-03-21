@@ -34,15 +34,20 @@ function getRoutingUrl(): string {
     }
 
     if (IS_PRODUCTION) {
+        console.error(
+            "CRITICAL: RAILWAY_ROUTING_URL is required in production. " +
+            "The app is currently falling back to a public OSRM server which forbids production use " +
+            "and will likely rate-limit or ban requests. Set RAILWAY_ROUTING_URL in the Convex dashboard."
+        );
         throw new Error(
-            "RAILWAY_ROUTING_URL is required in production. " +
-            "Set this environment variable in the Convex dashboard."
+            "Routing service is not configured for production. " +
+            "Please configure RAILWAY_ROUTING_URL."
         );
     }
 
     console.warn(
         "⚠️ DEVELOPMENT MODE: Using public OSRM fallback. " +
-        "Set RAILWAY_ROUTING_URL for production."
+        "Set RAILWAY_ROUTING_URL for production to avoid rate limits."
     );
     return DEV_FALLBACK_URL;
 }
@@ -223,7 +228,7 @@ export const getETAs = query({
 
             // Determine if route is stale
             const isTimeStale = now - route.computedAt > ROUTE_STALE_MS;
-            const isDriftStale = presence
+            const isDriftStale = presence && presence.latitude !== undefined && presence.longitude !== undefined
                 ? haversineDistance(
                     route.originLatitude,
                     route.originLongitude,
@@ -280,7 +285,7 @@ export const checkRouteStale = query({
             .withIndex("by_participant", (q) => q.eq("participantId", participantId))
             .first();
 
-        if (presence) {
+        if (presence && presence.latitude !== undefined && presence.longitude !== undefined) {
             const drift = haversineDistance(
                 route.originLatitude,
                 route.originLongitude,

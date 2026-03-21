@@ -93,30 +93,35 @@ export function useLocation({
                 accuracy: Location.Accuracy.High,
             });
 
-            const initialState: LocationState = {
-                latitude: initialLocation.coords.latitude,
-                longitude: initialLocation.coords.longitude,
-                accuracy: initialLocation.coords.accuracy,
-                heading: initialLocation.coords.heading,
-                speed: initialLocation.coords.speed,
-                timestamp: initialLocation.timestamp,
-            };
+            // Prevent initializing state as Null Island (0, 0)
+            const isValidInit = initialLocation.coords.latitude !== 0 && initialLocation.coords.longitude !== 0;
 
-            setLocation(initialState);
+            if (isValidInit) {
+                const initialState: LocationState = {
+                    latitude: initialLocation.coords.latitude,
+                    longitude: initialLocation.coords.longitude,
+                    accuracy: initialLocation.coords.accuracy,
+                    heading: initialLocation.coords.heading,
+                    speed: initialLocation.coords.speed,
+                    timestamp: initialLocation.timestamp,
+                };
 
-            // Send initial location to backend
-            try {
-                await updateLocation({
-                    sessionId,
-                    deviceId,
-                    latitude: initialState.latitude,
-                    longitude: initialState.longitude,
-                    accuracy: initialState.accuracy ?? undefined,
-                    heading: initialState.heading ?? undefined,
-                    speed: initialState.speed ?? undefined,
-                });
-            } catch (err) {
-                console.error("Failed to send initial location:", err);
+                setLocation(initialState);
+
+                // Send initial location to backend
+                try {
+                    await updateLocation({
+                        sessionId,
+                        deviceId,
+                        latitude: initialState.latitude,
+                        longitude: initialState.longitude,
+                        accuracy: initialState.accuracy ?? undefined,
+                        heading: initialState.heading ?? undefined,
+                        speed: initialState.speed ?? undefined,
+                    });
+                } catch (err) {
+                    console.error("Failed to send initial location:", err);
+                }
             }
 
             // Start watching location
@@ -127,29 +132,31 @@ export function useLocation({
                     distanceInterval: 5, // Minimum 5 meters movement
                 },
                 (newLocation) => {
-                    const newState: LocationState = {
-                        latitude: newLocation.coords.latitude,
-                        longitude: newLocation.coords.longitude,
-                        accuracy: newLocation.coords.accuracy,
-                        heading: newLocation.coords.heading,
-                        speed: newLocation.coords.speed,
-                        timestamp: newLocation.timestamp,
-                    };
+                    if (newLocation.coords.latitude !== 0 && newLocation.coords.longitude !== 0) {
+                        const newState: LocationState = {
+                            latitude: newLocation.coords.latitude,
+                            longitude: newLocation.coords.longitude,
+                            accuracy: newLocation.coords.accuracy,
+                            heading: newLocation.coords.heading,
+                            speed: newLocation.coords.speed,
+                            timestamp: newLocation.timestamp,
+                        };
 
-                    setLocation(newState);
+                        setLocation(newState);
 
-                    // Send update to backend
-                    updateLocation({
-                        sessionId,
-                        deviceId,
-                        latitude: newState.latitude,
-                        longitude: newState.longitude,
-                        accuracy: newState.accuracy ?? undefined,
-                        heading: newState.heading ?? undefined,
-                        speed: newState.speed ?? undefined,
-                    }).catch((err) => {
-                        console.error("Failed to send location update:", err);
-                    });
+                        // Send update to backend
+                        updateLocation({
+                            sessionId,
+                            deviceId,
+                            latitude: newState.latitude,
+                            longitude: newState.longitude,
+                            accuracy: newState.accuracy ?? undefined,
+                            heading: newState.heading ?? undefined,
+                            speed: newState.speed ?? undefined,
+                        }).catch((err) => {
+                            console.error("Failed to send location update:", err);
+                        });
+                    }
                 }
             );
         } catch (err) {

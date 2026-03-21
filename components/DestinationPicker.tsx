@@ -68,7 +68,7 @@ export default function DestinationPicker({
                 biasLng: currentLocation?.longitude,
             });
 
-            setResults(searchResults || []);
+            setResults((searchResults || []) as SearchResult[]);
         } catch (error) {
             console.error("Geocoding error:", error);
             Alert.alert("Error", "Failed to search for location.");

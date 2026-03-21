@@ -9,10 +9,12 @@ import {
     Platform,
     ActivityIndicator,
 } from "react-native";
-import { useRouter } from "expo-router";
+import { useLocalSearchParams, useRouter } from "expo-router";
 import { useMutation } from "convex/react";
+import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../convex/_generated/api";
 import { getDeviceId } from "../lib/device";
+import { DISPLAY_NAME_KEY } from "../lib/constants";
 
 /**
  * Home Screen
@@ -23,8 +25,10 @@ import { getDeviceId } from "../lib/device";
 
 export default function HomeScreen() {
     const router = useRouter();
+    const params = useLocalSearchParams();
+
     const [displayName, setDisplayName] = useState("");
-    const [joinCode, setJoinCode] = useState("");
+    const [joinCode, setJoinCode] = useState((params.joinCode as string) || "");
     const [isCreating, setIsCreating] = useState(false);
     const [isJoining, setIsJoining] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -35,7 +39,17 @@ export default function HomeScreen() {
 
     // Load saved display name
     useEffect(() => {
-        // Could load from AsyncStorage if we want persistence
+        async function loadName() {
+            try {
+                const savedName = await AsyncStorage.getItem(DISPLAY_NAME_KEY);
+                if (savedName) {
+                    setDisplayName(savedName);
+                }
+            } catch (err) {
+                console.error("Failed to load display name", err);
+            }
+        }
+        loadName();
     }, []);
 
     const handleCreateSession = async () => {
@@ -48,6 +62,7 @@ export default function HomeScreen() {
         setError(null);
 
         try {
+            await AsyncStorage.setItem(DISPLAY_NAME_KEY, displayName.trim());
             const deviceId = await getDeviceId();
             const result = await createSession({
                 deviceId,
@@ -77,6 +92,7 @@ export default function HomeScreen() {
         setError(null);
 
         try {
+            await AsyncStorage.setItem(DISPLAY_NAME_KEY, displayName.trim());
             const deviceId = await getDeviceId();
             const result = await joinSession({
                 code: joinCode.trim().toUpperCase(),
