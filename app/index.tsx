@@ -14,6 +14,7 @@ import { useMutation } from "convex/react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../convex/_generated/api";
 import { getDeviceId } from "../lib/device";
+import { DISPLAY_NAME_KEY } from "../lib/constants";
 
 /**
  * Home Screen
@@ -21,8 +22,6 @@ import { getDeviceId } from "../lib/device";
  * Entry point for the Gather app.
  * Users can create a new session or join an existing one.
  */
-
-const DISPLAY_NAME_KEY = "@gather/display_name";
 
 export default function HomeScreen() {
     const router = useRouter();

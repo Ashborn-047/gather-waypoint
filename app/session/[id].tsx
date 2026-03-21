@@ -71,6 +71,7 @@ export default function SessionScreen() {
     const leaveSession = useMutation(api.sessions.leaveSession);
     const reportDelay = useMutation(api.presence.reportDelay);
     const setWaypoint = useMutation(api.destination.setWaypoint);
+    const clearWaypoint = useMutation(api.destination.clearWaypoint);
 
     // Find current participant ID for route recomputation
     const currentParticipant = participants?.find(p => p.id === deviceId) || participants?.[0];
@@ -204,6 +205,23 @@ export default function SessionScreen() {
         [sessionId, setWaypoint]
     );
 
+    // Clear destination
+    const handleClearDestination = useCallback(
+        async () => {
+            if (!deviceId) return;
+            try {
+                await clearWaypoint({
+                    sessionId,
+                    deviceId,
+                });
+            } catch (error) {
+                console.error("Failed to clear destination:", error);
+                Alert.alert("Error", "Failed to clear destination. Please try again.");
+            }
+        },
+        [sessionId, deviceId, clearWaypoint]
+    );
+
     // Handle map tap to set destination
     const handleMapPress = useCallback(
         (coordinate: { latitude: number; longitude: number }) => {
@@ -313,6 +331,16 @@ export default function SessionScreen() {
                         onPress={() => setShowDestinationPicker(true)}
                     >
                         <Text style={styles.setDestinationText}>📍 Set Meeting Point</Text>
+                    </TouchableOpacity>
+                )}
+
+                {/* Clear Destination Button */}
+                {session.destination && deviceId && (
+                    <TouchableOpacity
+                        style={styles.setDestinationButton}
+                        onPress={handleClearDestination}
+                    >
+                        <Text style={styles.setDestinationText}>🗑️ Clear Meeting Point</Text>
                     </TouchableOpacity>
                 )}
 

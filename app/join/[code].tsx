@@ -5,6 +5,7 @@ import { useMutation } from "convex/react";
 import AsyncStorage from "@react-native-async-storage/async-storage";
 import { api } from "../../convex/_generated/api";
 import { getDeviceId } from "../../lib/device";
+import { DISPLAY_NAME_KEY } from "../../lib/constants";
 
 /**
  * Join Screen (Deep Link Handler)
@@ -12,8 +13,6 @@ import { getDeviceId } from "../../lib/device";
  * Handles joining a session via a shared code/link.
  * Automatically joins and redirects to the session view.
  */
-
-const DISPLAY_NAME_KEY = "@gather/display_name";
 
 export default function JoinScreen() {
     const { code } = useLocalSearchParams<{ code: string }>();
