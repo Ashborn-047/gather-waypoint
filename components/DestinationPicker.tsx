@@ -137,8 +137,14 @@ export default function DestinationPicker({
                     {/* Header */}
                     <View style={styles.header}>
                         <Text style={styles.title}>Set Meeting Point</Text>
-                        <TouchableOpacity onPress={handleClose} style={styles.closeButton}>
-                            <Text style={styles.closeText}>✕</Text>
+                        <TouchableOpacity
+                            onPress={handleClose}
+                            style={styles.closeButton}
+                            accessibilityRole="button"
+                            accessibilityLabel="Close meeting point picker"
+                            accessibilityHint="Closes the meeting point picker"
+                        >
+                            <Text style={styles.closeText} importantForAccessibility="no">✕</Text>
                         </TouchableOpacity>
                     </View>
 
@@ -159,11 +165,14 @@ export default function DestinationPicker({
                                     style={styles.searchButton}
                                     onPress={handleSearch}
                                     disabled={isSearching}
+                                    accessibilityRole="button"
+                                    accessibilityLabel="Search"
+                                    accessibilityHint="Searches for the entered location"
                                 >
                                     {isSearching ? (
                                         <ActivityIndicator size="small" color="#fff" />
                                     ) : (
-                                        <Text style={styles.searchButtonText}>🔍</Text>
+                                        <Text style={styles.searchButtonText} importantForAccessibility="no">🔍</Text>
                                     )}
                                 </TouchableOpacity>
                             </View>
